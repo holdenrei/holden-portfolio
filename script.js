@@ -63,3 +63,37 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((section) => sectionObserver.observe(section));
   }
 });
+
+  // Project demo video: muted looping preview with native fullscreen and Escape-key exit.
+  const projectVideo = document.getElementById("projectDemoVideo");
+  const videoFrame = document.getElementById("projectVideoFrame");
+  const fullscreenButton = document.getElementById("projectVideoFullscreen");
+
+  if (projectVideo && videoFrame && fullscreenButton) {
+    const syncFullscreenButton = () => {
+      const isFullscreen = document.fullscreenElement === videoFrame;
+      fullscreenButton.setAttribute("aria-label", isFullscreen ? "Exit project video fullscreen" : "View project video fullscreen");
+      fullscreenButton.setAttribute("title", isFullscreen ? "Exit fullscreen" : "View fullscreen");
+      const label = fullscreenButton.querySelector(".fullscreen-label");
+      if (label) label.textContent = isFullscreen ? "EXIT FULL SCREEN" : "FULL SCREEN";
+    };
+
+    fullscreenButton.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === videoFrame) {
+          await document.exitFullscreen();
+        } else if (videoFrame.requestFullscreen) {
+          await videoFrame.requestFullscreen();
+        } else if (projectVideo.webkitEnterFullscreen) {
+          projectVideo.webkitEnterFullscreen();
+        }
+      } catch (error) {
+        console.warn("Fullscreen playback is unavailable in this browser.", error);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+    projectVideo.play().catch(() => {
+      // Some browsers block autoplay; the visitor can still use the native video context menu.
+    });
+  }
