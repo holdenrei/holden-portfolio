@@ -223,43 +223,7 @@ h1,h2,h3,h4{font-family:var(--display)}
 @media(max-width:900px){.hero-monogram{width:min(100%,285px)}}
 @media(max-width:680px){.brand-symbol{width:34px;height:34px}.hero-monogram{width:min(78vw,255px)}}
 
-/* Shared luminous identity backdrop for every HC logo */
-.brand-symbol,.hero-monogram,.footer-brand{
-  position:relative;
-  isolation:isolate;
-  overflow:visible;
-  border-radius:50%;
-  background:
-    radial-gradient(circle at 50% 44%,rgba(153,112,255,.32) 0%,rgba(104,66,190,.2) 43%,rgba(49,32,83,.12) 68%,transparent 76%);
-}
-.brand-symbol::before,.hero-monogram::before,.footer-brand::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:7%;
-  border:1px solid rgba(184,151,255,.32);
-  border-radius:50%;
-  box-shadow:0 0 22px rgba(132,87,235,.2),inset 0 0 20px rgba(145,105,226,.12);
-  pointer-events:none;
-}
-.brand-symbol::after,.hero-monogram::after,.footer-brand::after{
-  content:"";
-  position:absolute;
-  z-index:-2;
-  inset:-10%;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(139,92,246,.24),rgba(111,68,225,.09) 52%,transparent 72%);
-  filter:blur(5px);
-  pointer-events:none;
-}
-.brand-symbol img,.hero-monogram img,.footer-brand img{
-  position:relative;
-  z-index:1;
-  filter:drop-shadow(0 2px 9px rgba(195,169,255,.48));
-}
-.brand-symbol{background-color:rgba(87,59,142,.12)}
-.footer-brand{background-color:rgba(87,59,142,.12)}
-.hero-monogram{background-color:rgba(87,59,142,.08)}
+
 
 
 /* Responsive refinements for laptops, tablets, iPads, and touch screens */
