@@ -108,8 +108,21 @@
       <article class="project-card">
         <div class="project-preview">
           <div class="preview-chrome"><div class="window-controls"><i></i><i></i><i></i></div><span>HOLDEN / PROJECT 001</span><span class="preview-live"><i></i> WEB APP</span></div>
-          <div class="preview-app preview-app-image">
-            <img class="project-ui-screenshot" src="ui-sample.png" alt="Screenshot of the SKIMS Support Assistant interface" loading="lazy">
+          <div class="preview-app preview-app-video">
+            <div class="project-video-frame" id="projectVideoFrame">
+              <video class="project-demo-video" id="projectDemoVideo" autoplay muted loop playsinline preload="metadata" aria-label="A looping demonstration of the SKIMS Support Assistant">
+                <source src="project1-short-video.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+              <div class="project-video-controls">
+                <span class="video-caption"><i></i> PRODUCT DEMO</span>
+                <button class="video-fullscreen" id="projectVideoFullscreen" type="button" aria-label="View project video fullscreen" title="View fullscreen">
+                  <svg class="fullscreen-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg>
+                  <svg class="fullscreen-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3m13-5h-3a2 2 0 0 0-2 2v3"/></svg>
+                  <span class="fullscreen-label">FULL SCREEN</span>
+                </button>
+              </div>
+            </div>
           </div>
           <div class="preview-foot"><span>INDEPENDENT PERSONAL PROJECT</span><span>01 — 01</span></div>
         </div>
