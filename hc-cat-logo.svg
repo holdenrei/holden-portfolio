@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">HC cat monogram</title><desc id="desc">A purple gradient H and C monogram with a minimalist cat silhouette.</desc>
+<defs>
+ <linearGradient id="violet" x1="80" y1="70" x2="430" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#e1caff"/><stop offset=".38" stop-color="#a78bfa"/><stop offset=".72" stop-color="#8155f6"/><stop offset="1" stop-color="#5630c9"/></linearGradient>
+ <linearGradient id="shine" x1="180" y1="90" x2="330" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#violet)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M94 116v280h78V286h88v110h48V116h-48v119h-88V116z" stroke-width="13"/>
+ <path d="M420 164c-27-31-65-48-108-48-86 0-151 64-151 151s65 151 151 151c43 0 81-17 108-48" stroke-width="37"/>
+</g>
+<path d="M217 255l-2-83 67 48 67-48-2 83c23 15 38 40 38 68 0 48-39 87-87 87s-87-39-87-87c0-28 15-53 38-68z" fill="#0c0b15" stroke="url(#violet)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M225 224l-1-34 44 31m72 3 1-34-44 31" fill="none" stroke="url(#violet)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M247 285c10-11 22-17 35-17m45 17c-10-11-22-17-35-17" fill="none" stroke="url(#violet)" stroke-width="9" stroke-linecap="round"/>
+<path d="M275 325q14 12 28 0" fill="none" stroke="url(#violet)" stroke-width="8" stroke-linecap="round"/>
+<path d="M211 255l-1-73 64 45 64-45-1 73" fill="none" stroke="url(#shine)" stroke-width="4" stroke-linecap="round"/>
+</svg>
