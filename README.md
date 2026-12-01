@@ -1,33 +1,30 @@
-# Holden N. Comanda — Portfolio Website
+# Holden N. Comanda — Portfolio
 
-A responsive, single-page portfolio starter built with plain HTML, CSS, and JavaScript.
+A responsive personal portfolio built with semantic HTML, custom CSS, and vanilla JavaScript.
 
-## Files
-- `index.html` — portfolio content and page structure
-- `style.css` — dark responsive visual design
-- `script.js` — mobile navigation and dynamic copyright year
+## Design
+- Dark editorial interface with violet accents
+- Responsive desktop, tablet, and mobile layouts
+- Sticky navigation and accessible mobile menu
+- Subtle scroll-reveal interactions
+- Reduced-motion support
+- Sections for introduction, experience, projects, skills, education, and contact
 
-## Preview locally
-1. Extract this ZIP file.
-2. Open the `holden-portfolio` folder.
-3. Double-click `index.html` to preview it in your browser.
+## Project structure
+- `index.html` — page structure and portfolio content
+- `style.css` — design system, layout, and responsive styles
+- `script.js` — navigation, scroll reveal, and active-section behavior
 
-No build tools or package installation are required.
+## Run locally
+Open `index.html` in a browser. No build step or package installation is required.
 
-## Publish online with GitHub Pages
-1. Create a new public GitHub repository, for example `holden-portfolio`.
-2. Upload `index.html`, `style.css`, and `script.js` to the repository root.
-3. Open the repository's **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. Wait for GitHub Pages to publish the site. The public URL will appear in that Pages section.
+## Deploy on Render
+This is a static website. Create a **Static Site** in Render connected to this repository:
+- Build command: leave blank
+- Publish directory: `.`
+- Branch: `main` (or the branch you choose to publish)
 
-## Before publishing
-- Confirm your contact details and whether you want your phone number displayed. The phone number is intentionally not published in this first version.
-- Add a LinkedIn profile URL if you want it linked.
-- Review all project screenshots and use only simulated/anonymized data.
-- The SKIMS Drafting Assistant is described as an independent personal project, not an official employer tool.
-- Consider adding a downloadable PDF resume after reviewing the public version.
+Render will provide a public `onrender.com` URL. Enable automatic deploys to publish future pushes.
 
-## Notes
-The Render link currently points to the project's backend service, not necessarily a visitor-facing demo page. The portfolio labels it as a backend endpoint to avoid misrepresenting it as a polished public demo.
+## Portfolio content
+The content is based on Holden's stated education, customer-support experience, and independent project work. Review all details and links before sharing publicly. The featured customer-support assistant is an independent project and is not affiliated with or endorsed by SKIMS or any employer.
