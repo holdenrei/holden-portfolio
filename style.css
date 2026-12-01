@@ -175,3 +175,12 @@ h1,h2,h3,h4{font-family:var(--display)}
 .contact-section{padding-top:75px;padding-bottom:75px}.contact-panel{grid-template-columns:1fr;gap:37px;padding:30px 22px}.contact-copy h2{font-size:35px}.contact-watermark{font-size:180px;bottom:-50px}.footer-inner{min-height:0;padding-top:25px;padding-bottom:25px;display:grid;grid-template-columns:35px 1fr;gap:12px}.footer-inner p{font-size:8px}.footer-inner>span,.back-top{grid-column:2;font-size:8px}.footer-brand{grid-row:1/3;align-self:start}}
 @media(max-width:370px){.hero h1{font-size:40px}.hero-actions{gap:10px}.button{padding-inline:13px;font-size:11px}.hero-art{min-height:300px}.hero-monogram{font-size:108px}.education-card{gap:12px}.education-icon{width:43px;height:43px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+.build-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:#e5e0ef;font:10px var(--mono);letter-spacing:1.1px}
+.build-heading span{color:#777487;font-size:8px;letter-spacing:.8px}
+.project-build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.build-item{padding:12px;border:1px solid rgba(255,255,255,.075);border-radius:4px;background:rgba(255,255,255,.018)}
+.build-item b{display:block;color:var(--accent-2);font:10px var(--mono);letter-spacing:.2px}
+.build-item p{margin-top:6px;color:#918da1;font-size:10px;line-height:1.7}
+@media(max-width:680px){.project-build{grid-template-columns:1fr}.build-heading{font-size:9px}.build-heading span{font-size:7px}}
