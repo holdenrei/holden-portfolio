@@ -1,59 +1,65 @@
-
-// ==========================================
-// HOLDEN N. COMANDA — PORTFOLIO INTERACTIONS
-// ==========================================
-
 document.addEventListener("DOMContentLoaded", () => {
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-  const yearElement = document.getElementById("year");
+  const menuButton = document.getElementById("menuToggle");
+  const nav = document.getElementById("navLinks");
+  const year = document.getElementById("year");
 
-  // Automatically update copyright year
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 
-  if (!menuToggle || !navLinks) return;
-
-  // Open and close mobile navigation
   const closeMenu = () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    if (!menuButton || !nav) return;
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open menu");
   };
 
-  menuToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const expanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!expanded));
+      menuButton.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+      nav.classList.toggle("open", !expanded);
+    });
 
-    const isOpen = navLinks.classList.toggle("open");
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("click", (event) => {
+      if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+  }
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-  });
+  // Reveal sections as they enter the viewport; keep content visible when reduced motion is preferred.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealTargets = document.querySelectorAll(".section-top, .about-grid, .stats-row, .timeline-item, .project-card, .skill-card, .education, .contact-panel");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealTargets.forEach((element) => element.classList.add("reveal"));
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((element) => observer.observe(element));
+  }
 
-  // Close menu after selecting a navigation link
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener("click", (event) => {
-    if (
-      !navLinks.contains(event.target) &&
-      !menuToggle.contains(event.target)
-    ) {
-      closeMenu();
-    }
-  });
-
-  // Close menu using the Escape key
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMenu();
-      menuToggle.focus();
-    }
-  });
+  // Highlight the current section in the desktop navigation.
+  const sections = document.querySelectorAll("main section[id]");
+  const links = document.querySelectorAll(".nav-links a[href^='#']");
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
 });
