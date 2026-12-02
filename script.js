@@ -5,6 +5,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (year) year.textContent = new Date().getFullYear();
 
+  // Small entrance cue for the hero; CSS respects the visitor's reduced-motion setting.
+  requestAnimationFrame(() => document.body.classList.add("is-ready"));
+
+  // Give the hero artwork a restrained pointer-following highlight on mouse devices.
+  const heroArt = document.querySelector(".hero-art");
+  if (heroArt && !window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+    heroArt.addEventListener("pointermove", (event) => {
+      const rect = heroArt.getBoundingClientRect();
+      heroArt.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+      heroArt.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+    });
+    heroArt.addEventListener("pointerleave", () => {
+      heroArt.style.removeProperty("--pointer-x");
+      heroArt.style.removeProperty("--pointer-y");
+    });
+  }
+
+
   const closeMenu = () => {
     if (!menuButton || !nav) return;
     nav.classList.remove("open");
