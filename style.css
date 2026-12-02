@@ -6,9 +6,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 .shell{width:min(var(--width),calc(100% - 64px));margin-inline:auto}
-.ambient{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.18}
-.ambient-one{width:420px;height:420px;top:60px;right:4%;background:#6d45bb}
-.ambient-two{width:360px;height:360px;top:1150px;left:-190px;background:#543c96;opacity:.11}
 .site-header{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(9,9,15,.82);backdrop-filter:blur(18px)}
 .nav{height:82px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px}
@@ -47,7 +44,7 @@ h1,h2,h3,h4{font-family:var(--display)}
 .meta-divider{height:14px;width:1px;background:var(--line);margin:0 5px}
 .hero-art{position:relative;min-height:470px;display:grid;place-items:center;isolation:isolate}
 .art-topline{position:absolute;top:24px;left:8px;right:8px;display:flex;justify-content:space-between;color:#777487;font:9px var(--mono);letter-spacing:1.2px}
-.hero-monogram{position:relative;z-index:2;font:800 clamp(110px,15vw,190px)/1 var(--display);letter-spacing:-22px;padding-right:20px;color:#f0edf9;text-shadow:0 0 70px rgba(167,139,250,.18)}
+.hero-monogram{position:relative;z-index:2;font:800 clamp(110px,15vw,190px)/1 var(--display);letter-spacing:-22px;padding-right:20px;color:#f0edf9;text-shadow:none}
 .hero-monogram span{color:var(--accent)}
 .art-cross{position:absolute;color:var(--accent);font-size:22px}
 .cross-one{top:105px;right:80px}.cross-two{bottom:90px;left:65px;font-size:19px}
