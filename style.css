@@ -357,3 +357,103 @@ h1,h2,h3,h4{font-family:var(--display)}
   .timeline-card:hover, .skill-card:hover { transform: none; }
   .project-video-controls { opacity: 1; transform: none; pointer-events: auto; }
 }
+
+
+/* Polished interaction layer: subtle motion, depth, and pointer-responsive detail. */
+@keyframes portfolio-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+body.is-ready .site-header { animation: portfolio-enter .65s cubic-bezier(.2,.7,.2,1) both; }
+body.is-ready .hero-copy > * {
+  animation: portfolio-enter .7s cubic-bezier(.2,.7,.2,1) both;
+}
+body.is-ready .hero-copy > *:nth-child(1) { animation-delay: .08s; }
+body.is-ready .hero-copy > *:nth-child(2) { animation-delay: .15s; }
+body.is-ready .hero-copy > *:nth-child(3) { animation-delay: .22s; }
+body.is-ready .hero-copy > *:nth-child(4) { animation-delay: .29s; }
+body.is-ready .hero-copy > *:nth-child(5) { animation-delay: .36s; }
+body.is-ready .hero-copy > *:nth-child(6) { animation-delay: .43s; }
+body.is-ready .hero-art {
+  animation: portfolio-enter .9s .18s cubic-bezier(.2,.7,.2,1) both;
+}
+.button, .nav-cta, .text-link, .brand-symbol, .footer-brand,
+.timeline-card, .skill-card, .build-item, .education-card,
+.contact-links a, .back-top {
+  transition-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+.button {
+  transition: transform .22s, box-shadow .22s, border-color .22s, background-color .22s;
+}
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 26px rgba(0,0,0,.24), 0 0 22px rgba(167,139,250,.13);
+}
+.button span, .nav-cta span, .text-link span {
+  display: inline-block;
+  transition: transform .22s ease;
+}
+.button:hover span, .nav-cta:hover span, .text-link:hover span {
+  transform: translate(3px,-2px);
+}
+.nav-links > a:not(.nav-cta) {
+  position: relative;
+}
+.nav-links > a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -5px;
+  height: 1px;
+  background: var(--accent);
+  transition: right .22s ease;
+}
+.nav-links > a:not(.nav-cta):hover::after,
+.nav-links > a:not(.nav-cta).active::after { right: 0; }
+.nav-links .nav-cta { transition: background .22s, border-color .22s, transform .22s; }
+.nav-links .nav-cta:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(167,139,250,.1);
+}
+.brand-symbol, .footer-brand { transition: transform .25s ease, filter .25s ease; }
+.brand:hover .brand-symbol, .footer-brand:hover {
+  transform: translateY(-2px) rotate(-4deg);
+  filter: drop-shadow(0 0 9px rgba(167,139,250,.35));
+}
+.timeline-card, .skill-card, .build-item, .education-card {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.timeline-card:hover, .skill-card:hover, .education-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(167,139,250,.42);
+  box-shadow: 0 14px 34px rgba(0,0,0,.2), 0 0 24px rgba(167,139,250,.055);
+}
+.build-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167,139,250,.35);
+  background: rgba(167,139,250,.045);
+}
+.chips span { transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.chips span:hover {
+  color: var(--accent-2);
+  border-color: rgba(167,139,250,.4);
+  background: rgba(167,139,250,.07);
+}
+.contact-links a { display: inline-block; transition: color .2s, transform .2s; }
+.contact-links a:hover { color: var(--accent-2); transform: translateX(4px); }
+.back-top { transition: color .2s, transform .2s; }
+.back-top:hover { color: var(--accent-2); transform: translateY(-2px); }
+@media (hover: none), (pointer: coarse) {
+  .button:hover, .nav-links .nav-cta:hover, .timeline-card:hover,
+  .skill-card:hover, .education-card:hover, .build-item:hover,
+  .contact-links a:hover, .back-top:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-ready .site-header, body.is-ready .hero-copy > *,
+  body.is-ready .hero-art { animation: none !important; }
+  .button, .nav-cta, .text-link, .brand-symbol, .footer-brand,
+  .timeline-card, .skill-card, .build-item, .education-card,
+  .contact-links a, .back-top, .chips span { transition: none !important; }
+}
