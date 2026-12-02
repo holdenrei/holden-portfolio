@@ -457,3 +457,116 @@ body.is-ready .hero-art {
   .timeline-card, .skill-card, .build-item, .education-card,
   .contact-links a, .back-top, .chips span { transition: none !important; }
 }
+
+
+/* Interactive 3D logo: a floating glass tile with pointer-driven tilt and light. */
+.logo-tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --shine-x: 50%;
+  --shine-y: 35%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(205,190,255,.3);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.012) 42%, rgba(167,139,250,.075)),
+    rgba(13,12,22,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -18px 34px rgba(0,0,0,.18),
+    0 22px 55px rgba(0,0,0,.28),
+    0 0 34px rgba(167,139,250,.09);
+  transform: perspective(950px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transform-style: preserve-3d;
+  transition: transform .48s cubic-bezier(.2,.75,.25,1), border-color .35s, box-shadow .35s;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.logo-tilt::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: 1;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 12px;
+  pointer-events: none;
+  transform: translateZ(22px);
+}
+.logo-tilt::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--shine-x) var(--shine-y), rgba(255,255,255,.42), rgba(190,165,255,.16) 13%, transparent 43%);
+  mix-blend-mode: screen;
+  transition: opacity .28s ease;
+  transform: translateZ(35px);
+}
+.logo-tilt img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.28));
+  transform: translateZ(34px);
+  transition: filter .3s ease;
+}
+.logo-tilt.is-dragging {
+  cursor: grabbing;
+  transition: border-color .15s, box-shadow .15s;
+  border-color: rgba(218,202,255,.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.25),
+    0 28px 65px rgba(0,0,0,.38),
+    0 0 38px rgba(167,139,250,.25);
+}
+.logo-tilt.is-dragging::after,
+.logo-tilt.is-keyboard-tilted::after { opacity: 1; }
+.logo-tilt.is-dragging img,
+.logo-tilt.is-keyboard-tilted img {
+  filter: drop-shadow(0 14px 20px rgba(167,139,250,.3)) brightness(1.08);
+}
+.logo-instruction {
+  position: absolute;
+  z-index: 4;
+  right: 17px;
+  bottom: 15px;
+  color: rgba(232,224,255,.68);
+  font: 8px var(--mono);
+  letter-spacing: 1.1px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+}
+.hero-art:hover .logo-instruction,
+.logo-tilt:focus-visible .logo-instruction,
+.logo-tilt.is-dragging .logo-instruction { opacity: 1; transform: translateY(0); }
+.logo-tilt:focus-visible { outline-offset: 7px; }
+@media (max-width: 900px) {
+  .logo-tilt { width: min(100%,285px); }
+}
+@media (max-width: 680px) {
+  .logo-tilt { width: min(78vw,255px); padding: 16px; border-radius: 15px; }
+  .logo-instruction { opacity: .75; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-tilt, .logo-tilt::after, .logo-tilt img, .logo-instruction { transition: none !important; }
+}
