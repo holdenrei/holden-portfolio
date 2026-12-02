@@ -360,57 +360,47 @@ h1,h2,h3,h4{font-family:var(--display)}
 
 
 
-/* Restore the original tilted violet orbit, isolated to the hero artwork. */
+/* Original first-version violet orbit and luminous atmosphere, limited to the hero logo. */
 .hero-art::before{
   content:"";
   position:absolute;
   z-index:0;
-  left:50%;
   top:50%;
+  left:50%;
   width:min(390px,92%);
   aspect-ratio:1;
   transform:translate(-50%,-50%);
-  border-radius:50%;
   pointer-events:none;
-  background:radial-gradient(circle,rgba(153,112,255,.22) 0%,rgba(104,66,190,.13) 43%,rgba(49,32,83,.07) 68%,transparent 76%);
-  filter:blur(10px);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(153,112,255,.30) 0%,rgba(104,66,190,.18) 43%,rgba(49,32,83,.10) 68%,transparent 76%);
+  filter:blur(8px);
 }
 .hero-monogram{
   position:relative;
   z-index:2;
-  isolation:auto;
+  isolation:isolate;
   overflow:visible;
-  border:0;
-  border-radius:0;
-  background:none;
-}
-.hero-monogram img{
-  position:relative;
-  z-index:2;
-  display:block;
-  width:100%;
-  height:auto;
-  filter:none;
-}
-.hero-orbit{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:min(78%,270px);
-  height:72px;
-  border:2px solid #6735d8;
-  border-left-color:#b58cff;
-  border-top-color:#5124bd;
-  border-right-color:#9b6cff;
-  border-bottom-color:#8c55ff;
   border-radius:50%;
-  transform:translate(-50%,-50%) rotate(-17deg);
+  background:radial-gradient(circle at 50% 44%,rgba(153,112,255,.22) 0%,rgba(104,66,190,.13) 43%,rgba(49,32,83,.08) 68%,transparent 76%);
+}
+.hero-monogram::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:7%;
+  border:1px solid rgba(184,151,255,.42);
+  border-radius:50%;
+  box-shadow:0 0 22px rgba(132,87,235,.24),inset 0 0 20px rgba(145,105,226,.15);
   pointer-events:none;
-  box-shadow:0 0 7px rgba(119,70,255,.55),inset 0 0 5px rgba(119,70,255,.12);
 }
-.hero-orbit-back{z-index:1;opacity:.95}
-.hero-orbit-front{
-  z-index:3;
-  clip-path:inset(50% 0 0 0);
-  opacity:1;
+.hero-monogram::after{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:-10%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.25),rgba(111,68,225,.10) 52%,transparent 72%);
+  filter:blur(7px);
+  pointer-events:none;
 }
+.hero-monogram img{position:relative;z-index:1;filter:none}
