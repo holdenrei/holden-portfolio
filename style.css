@@ -357,3 +357,9 @@ h1,h2,h3,h4{font-family:var(--display)}
   .timeline-card:hover, .skill-card:hover { transform: none; }
   .project-video-controls { opacity: 1; transform: none; pointer-events: auto; }
 }
+
+
+/* Restore the original ambient background lighting; the HC logo itself remains glow-free. */
+.ambient{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.18}
+.ambient-one{width:420px;height:420px;top:60px;right:4%;background:#6d45bb}
+.ambient-two{width:360px;height:360px;top:1150px;left:-190px;background:#543c96;opacity:.11}
