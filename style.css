@@ -570,3 +570,7 @@ body.is-ready .hero-art {
 @media (prefers-reduced-motion: reduce) {
   .logo-tilt, .logo-tilt::after, .logo-tilt img, .logo-instruction { transition: none !important; }
 }
+
+
+/* Add a little more breathing room between the hero logo and its caption. */
+.hero-art .logo-tilt { margin-bottom: 24px; }
