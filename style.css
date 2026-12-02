@@ -48,12 +48,12 @@ h1,h2,h3,h4{font-family:var(--display)}
 .hero-monogram span{color:var(--accent)}
 .art-cross{position:absolute;color:var(--accent);font-size:22px}
 .cross-one{top:105px;right:80px}.cross-two{bottom:90px;left:65px;font-size:19px}
-.art-caption{position:absolute;bottom:34px;left:18px;display:flex;align-items:center;gap:13px}
-.caption-line{height:1px;width:34px;background:var(--accent)}
+.art-caption{position:absolute;bottom:27px;left:20px;display:flex;align-items:center;gap:15px}
+.caption-line{height:1px;width:38px;background:var(--accent)}
 .art-caption strong,.art-caption small{display:block}
-.art-caption strong{font:600 12px var(--display)}
+.art-caption strong{font:600 13px var(--display)}
 .art-caption small{color:var(--soft);font-size:10px}
-.art-index{position:absolute;bottom:40px;right:12px;color:#666376;font:10px var(--mono)}
+.art-index{position:absolute;bottom:31px;right:16px;color:#777487;font:10px var(--mono)}
 .hero-scroll{position:absolute;bottom:28px;left:0;display:flex;align-items:center;gap:12px;color:#686678;font:9px var(--mono);letter-spacing:1.3px}
 .hero-scroll span{display:block;width:34px;height:1px;background:var(--accent)}
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.018)}
