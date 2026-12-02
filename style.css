@@ -359,7 +359,7 @@ h1,h2,h3,h4{font-family:var(--display)}
 }
 
 
-/* Restore the original ambient background lighting; the HC logo itself remains glow-free. */
-.ambient{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.18}
-.ambient-one{width:420px;height:420px;top:60px;right:4%;background:#6d45bb}
-.ambient-two{width:360px;height:360px;top:1150px;left:-190px;background:#543c96;opacity:.11}
+
+/* Purple ambient lighting is intentionally limited to the hero artwork only. */
+.hero-art::before{content:"";position:absolute;z-index:0;inset:8% 5%;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at center,rgba(109,69,187,.28) 0%,rgba(84,60,150,.16) 38%,rgba(84,60,150,0) 72%);filter:blur(38px)}
+.hero-monogram{z-index:2}
